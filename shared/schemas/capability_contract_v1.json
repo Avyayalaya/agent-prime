@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Prime invocation contracts v1",
+  "description": "New roles have task-specific contracts. Existing roles use common envelopes plus their prompt's specialist output method. Package checks implement only the schema keywords used here.",
+  "$defs": {
+    "strings": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "task_input": {
+      "type": "object", "additionalProperties": false,
+      "required": ["task", "source_limits"],
+      "properties": {"task": {"type": "string", "minLength": 1}, "source_limits": {"$ref": "#/$defs/strings"}}
+    },
+    "task_output": {
+      "type": "object", "additionalProperties": false,
+      "required": ["result", "next_step", "limitations"],
+      "properties": {
+        "result": {"type": "string", "minLength": 1},
+        "next_step": {"type": "string", "minLength": 1},
+        "limitations": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "researcher_input": {
+      "type": "object", "additionalProperties": false,
+      "required": ["question", "mode", "source_limits"],
+      "properties": {
+        "question": {"type": "string", "minLength": 1},
+        "mode": {"enum": ["question", "prior_art", "watch"]},
+        "source_limits": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "researcher_output": {
+      "type": "object", "additionalProperties": false,
+      "required": ["answer", "findings", "alternatives", "source_ids", "uncertainties", "next_step", "status"],
+      "properties": {
+        "answer": {"type": "string", "minLength": 1},
+        "findings": {"$ref": "#/$defs/strings"},
+        "alternatives": {"$ref": "#/$defs/strings"},
+        "source_ids": {"$ref": "#/$defs/strings"},
+        "uncertainties": {"$ref": "#/$defs/strings"},
+        "next_step": {"type": "string", "minLength": 1},
+        "status": {"enum": ["complete", "partial", "blocked"]}
+      }
+    },
+    "strategist_input": {
+      "type": "object", "additionalProperties": false,
+      "required": ["horizons", "commitments", "evidence_refs"],
+      "properties": {
+        "horizons": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "commitments": {"$ref": "#/$defs/strings"},
+        "evidence_refs": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "assessment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["commitment", "state", "reason"],
+      "properties": {
+        "commitment": {"type": "string", "minLength": 1},
+        "state": {"enum": ["movement", "intentional_quiet", "wait", "drift", "unknown"]},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    },
+    "strategist_output": {
+      "type": "object", "additionalProperties": false,
+      "required": ["assessments", "choices", "unknowns", "next_step"],
+      "properties": {
+        "assessments": {"type": "array", "items": {"$ref": "#/$defs/assessment"}},
+        "choices": {"$ref": "#/$defs/strings"},
+        "unknowns": {"$ref": "#/$defs/strings"},
+        "next_step": {"type": "string", "minLength": 1}
+      }
+    },
+    "augmenter_input": {
+      "type": "object", "additionalProperties": false,
+      "required": ["gap", "evidence_refs", "constraints"],
+      "properties": {
+        "gap": {"type": "string", "minLength": 1},
+        "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "constraints": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "augmenter_output": {
+      "type": "object", "additionalProperties": false,
+      "required": ["diagnosis", "options", "proposal", "acceptance_checks", "rollback", "approval_required"],
+      "properties": {
+        "diagnosis": {"type": "string", "minLength": 1},
+        "options": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+        "proposal": {"type": "string", "minLength": 1},
+        "acceptance_checks": {"$ref": "#/$defs/strings"},
+        "rollback": {"type": "string", "minLength": 1},
+        "approval_required": {"type": "boolean"}
+      }
+    },
+    "architect_input": {
+      "type": "object", "additionalProperties": false,
+      "required": ["proposal", "evidence_refs", "constraints"],
+      "properties": {
+        "proposal": {"type": "string", "minLength": 1},
+        "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "constraints": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "lens": {
+      "type": "object", "additionalProperties": false,
+      "required": ["result", "reason"],
+      "properties": {
+        "result": {"enum": ["pass", "partial", "fail", "unknown"]},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    },
+    "architect_output": {
+      "type": "object", "additionalProperties": false,
+      "required": ["verdict", "lenses", "risks", "next_step"],
+      "properties": {
+        "verdict": {"enum": ["ADOPT", "DEFER", "REJECT"]},
+        "lenses": {
+          "type": "object", "additionalProperties": false,
+          "required": ["coherence", "overlap", "portability", "dependency_safety", "goal_fit", "prior_art"],
+          "properties": {
+            "coherence": {"$ref": "#/$defs/lens"},
+            "overlap": {"$ref": "#/$defs/lens"},
+            "portability": {"$ref": "#/$defs/lens"},
+            "dependency_safety": {"$ref": "#/$defs/lens"},
+            "goal_fit": {"$ref": "#/$defs/lens"},
+            "prior_art": {"$ref": "#/$defs/lens"}
+          }
+        },
+        "risks": {"$ref": "#/$defs/strings"},
+        "next_step": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

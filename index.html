@@ -121,8 +121,8 @@
               <div class="hero-stat__label">Layers</div>
             </div>
             <div class="hero-stat">
-              <div class="hero-stat__val" data-count="11">0</div>
-              <div class="hero-stat__label">Agents</div>
+              <div class="hero-stat__val" data-count="18">18</div>
+              <div class="hero-stat__label">Roles</div>
             </div>
             <div class="hero-stat">
               <div class="hero-stat__val" data-count="3">0</div>
@@ -252,7 +252,7 @@
       <div class="section__header">
         <h2 class="section__title">What&rsquo;s inside</h2>
         <p class="section__subtitle">The files are the system. Context, learnings, prompts, skills, outputs, and the loop that keeps improving them.</p>
-        <a href="https://github.com/avyayalaya/agent-prime/blob/main/system_map_v3.md" class="section__map-link" target="_blank" rel="noopener noreferrer">View the full system map &rarr;</a>
+        <a href="https://github.com/avyayalaya/agent-prime/blob/main/ARCHITECTURE.md" class="section__map-link" target="_blank" rel="noopener noreferrer">View the public architecture &rarr;</a>
       </div>
 
       <div class="layers-grid stagger">
@@ -267,7 +267,7 @@
         <div class="layer-card reveal" data-layer="memory">
           <span class="layer-card__number">Layer 02</span>
           <h3 class="layer-card__title">Memory</h3>
-          <p class="layer-card__description">Corrections compound across every session. Fix something in one agent, it propagates everywhere. A dependency map ensures nothing drifts. The system gets smarter every time you use it.</p>
+          <p class="layer-card__description">Preserve confirmed guidance and check affected dependents. Future roles must load and apply that guidance; saved files alone do not prove improvement.</p>
           <span class="layer-card__meta">2 files &middot; 10 min setup</span>
           <a href="memory.html" class="layer-card__link">Explore Memory &rarr;</a>
         </div>
@@ -275,8 +275,8 @@
         <div class="layer-card reveal" data-layer="agents">
           <span class="layer-card__number">Layer 03</span>
           <h3 class="layer-card__title">Agents</h3>
-          <p class="layer-card__description">Thirteen specialized agents — scout, synthesizer, writer, planner, builder, and more. Each is a standalone markdown prompt. Run one, run several, compose them into workflows. Each works on its own.</p>
-          <span class="layer-card__meta">13 agents &middot; pick any</span>
+          <p class="layer-card__description">18 prompt-backed roles including Onboarder. Researcher, Strategist, Augmenter and Architect add investigation and stewardship. Choose the method your task needs; load it in your own reasoning harness.</p>
+          <span class="layer-card__meta">18 roles &middot; manual and on-demand</span>
           <a href="agents.html" class="layer-card__link">Explore Agents &rarr;</a>
         </div>
 
@@ -307,7 +307,7 @@
         <div class="layer-card layer-card--full reveal" data-layer="the-loop">
           <span class="layer-card__number">Layer 07</span>
           <h3 class="layer-card__title">The Recursive Loop</h3>
-          <p class="layer-card__description">Every session produces learnings. Learnings propagate to agent prompts. Better prompts produce better output. Better output reveals subtler corrections. The system audits itself, flags staleness, and pushes work forward. The reason the whole thing works.</p>
+          <p class="layer-card__description">Review demonstrated misses, preserve confirmed guidance and test bounded repairs. Record the next authorized step or an explicit closed state. Improvement needs evidence; no autonomous loop is installed.</p>
           <a href="the-loop.html" class="layer-card__link">Explore The Loop &rarr;</a>
         </div>
       </div>
@@ -339,7 +339,7 @@
 
         <a href="#pipelines" class="decision-card reveal" data-layer="agents">
           <p class="decision-card__problem">Agents share one operating model</p>
-          <span class="decision-card__solution">Thirteen agents can work like one system because they draw from the same files, standards, and memory</span>
+          <span class="decision-card__solution">18 prompt-backed roles share an operating contract, source boundaries and user-owned work state</span>
         </a>
 
         <a href="#get-started" class="decision-card reveal" data-layer="orchestration">
@@ -359,7 +359,7 @@
 
         <a href="https://github.com/avyayalaya/agent-prime" class="decision-card decision-card--full reveal" data-layer="all" target="_blank" rel="noopener noreferrer">
           <p class="decision-card__problem">Clone the full system</p>
-          <span class="decision-card__solution">Seven layers, eleven agents, twelve skills, a live preview, a first-run flow, and a recursive loop that compounds from day one &rarr;</span>
+          <span class="decision-card__solution">18 roles, a PM skill library, setup checks and a complete offline research-to-build example &rarr;</span>
         </a>
       </div>
     </section>
@@ -487,7 +487,7 @@
           <div>
             <span class="badge badge--accent">Recommended</span>
             <h3 class="setup-panel__title">Start with one command</h3>
-            <p class="setup-panel__desc">The first-run script is the cleanest way in. It lets you preview, quick-trial, or onboard from the same entry point.</p>
+            <p class="setup-panel__desc">The first-run script lets you preview, quick-trial, or onboard. For a read-only offline start, run <code>python meta/scripts/verify_setup.py --package-only</code> and follow the <a href="https://github.com/avyayalaya/agent-prime/blob/main/getting-started/project-3-research-build/README.md">research-to-build guide</a>.</p>
           </div>
         </div>
 

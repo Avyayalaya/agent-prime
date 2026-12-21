@@ -1,177 +1,130 @@
 # Agent Prime
 
-**A persistent AI operating system built entirely from markdown files.**
+**Reusable AI methods with persistent, user-owned context and work state.**
 
-Seven architectural layers. Thirteen specialized agents. A 5-deliberator quality gate ([agent-council](https://github.com/Avyayalaya/agent-council)) for tier-1 artifacts. A recursive improvement loop that compounds every session. Zero dependencies.
+Agent Prime is a Markdown, JSON and Python starter system for research,
+writing, planning and building. It includes **18 prompt-backed roles including
+Onboarder**, a PM skill library, reference guardrails and five documented
+workflows. You choose the work and supply a reasoning harness; this repository
+does not install an autonomous service.
 
-| Agents | Skills | Guardrails | Workflows | Learnings | Dependencies |
-|--------|--------|------------|-----------|-----------|--------------|
-| 13     | 12     | 8          | 4         | 100+      | 0            |
+## Start without personal setup
 
----
-
-## The Problem
-
-AI has three ceilings that no amount of model intelligence fixes.
-
-| Ceiling | Without Agent Prime | With Agent Prime |
-|---------|---------------------|------------------|
-| **Context** | Every session starts from zero | 42+ decisions, 14+ voice rules, 11+ design patterns -- all persistent |
-| **Consistency** | Same mistakes, different sessions | Every correction becomes a permanent rule across all agents |
-| **Throughput** | One task, one thread | Parallel workstreams: research, analysis, writing, building |
-
-Agent Prime is seven layers of persistent infrastructure -- markdown files that encode your thinking model, your memory, your standards, and a recursive loop that gets smarter every session. Every correction you make becomes a permanent rule, applied automatically across all agents, in every future session.
-
----
-
-## See What It Produces
-
-Real pipeline outputs. One sentence in, structured analysis out.
-
-### "Map the AI robotics industry for investment"
-
-**Pipeline:** Scout --> Industry Analyst --> Investment Analyst
-**Output:** 1,328 lines | 13 frameworks | 91 citations
-
-8-layer value chain decomposition, bottleneck analysis with severity scores, 6 deployment scenarios with probability weights, 4-lens investment valuation, stress-tested watchlist with exit rules.
-
-Raw AI on the same question: ~800 words of generic overview.
-
-> [View the full pipeline](examples/ai-robotics-industry/) | [See the raw AI comparison](examples/ai-robotics-industry/comparison.md)
-
-### "Build me a complete product strategy"
-
-**Pipeline:** Problem Framing --> Discovery Research --> Competitive Analysis --> Metric Design --> Spec Writing --> Narrative Building
-**Output:** 2,399 lines across 6 artifacts | 30+ frameworks | 70+ citations
-
-Six PM skills chained together. Each artifact feeds the next -- problem framing shapes research, research informs competitive analysis, analysis drives metrics, metrics anchor the spec, spec feeds positioning. One sentence of input produced a complete product strategy across 6 interconnected documents.
-
-> [View the full pipeline](examples/product-strategy-figma/) | [See the raw AI comparison](examples/product-strategy-figma/comparison.md)
-
-### "Level up my PM team for the AI era"
-
-**Pipeline:** Scout --> Synthesizer --> Planner --> Builder
-**Output:** 1,342 lines across 4 artifacts | 10 sourced signals | 4-phase implementation
-
-Scout gathered 10 signals (MIT, Stanford, HBS studies + Stripe, Figma, Linear examples). Synthesizer produced a thesis: "The PM Skill Stack is Inverting." Planner designed a 4-layer team OS. Builder produced a phased implementation plan with day-by-day scheduling.
-
-> [View the full pipeline](examples/pm-team-performance/) | [See the raw AI comparison](examples/pm-team-performance/comparison.md)
-
-### The Pattern
-
-| | Raw AI | Agent Prime |
-|---|--------|-------------|
-| **Input** | Same question | Same question |
-| **Output** | 500-800 words | 1,300-2,400 lines (30-50 pages) |
-| **Frameworks applied** | 0 | 13-30+ |
-| **Evidence citations** | 0 | 70-91 |
-| **Actionable deliverables** | "Do more research" | Watchlists, specs, implementation plans |
-
----
-
-## The System (Seven Layers)
-
-Each layer is independently useful. Together, they compound.
-
-| Layer | What It Does | Key Files |
-|-------|-------------|-----------|
-| **01 Identity** | Encodes who you are -- thinking patterns, judgment heuristics, epistemic guardrails | `shared/context.md` |
-| **02 Memory** | Every correction compounds. Fix something once, it propagates everywhere. | `shared/learnings.md`, `shared/dependency_map.md` |
-| **03 Agents** | 13 specialized agents -- scout, synthesizer, writer, planner, builder, and more | `agents/*/prompt.md` |
-| **04 Orchestration** | Registry tracks work, dispatch sequences tasks, briefings surface priorities | `shared/registry.json`, `prime/dispatch.md` |
-| **05 Skills** | 12 PM methodologies -- competitive analysis, metric design, pricing, GTM, and more | `shared/toolkits/skills/` |
-| **06 Craft** | Design system + templates that produce publication-quality HTML from markdown | `agents/builder/templates/` |
-| **07 The Loop** | The recursive mechanism -- learnings propagate, agents chain, the system audits itself | Emerges from layers 1-6 |
-
-See [ARCHITECTURE.md](ARCHITECTURE.md) for the full system design.
-
----
-
-## Get Started (60 Seconds)
-
-```bash
+```text
 git clone https://github.com/avyayalaya/agent-prime.git
 cd agent-prime
-
-# Point your AI assistant at it:
-# Claude Code  — auto-loads CLAUDE.md
-# Copilot      — auto-loads .github/copilot-instructions.md
-# Any other LLM — load CLAUDE.md as your system prompt
+python meta/scripts/verify_setup.py --package-only
+python meta/scripts/validate_research.py examples/research-to-build/research.json
 ```
 
-**Want the guided setup?** Run `python meta/scripts/first_run.py` for interactive onboarding (preview, quick trial, or full setup).
+Python 3.10+; these checks need no third-party packages, model account or network.
+A fresh starter should pass package validation. Default `verify_setup.py`
+separately checks personal configuration and correctly reports the blank
+identity, empty registry and unset goals as unconfigured.
 
-**Verify everything works:**
+Follow [Guided Project 3: research to build](getting-started/project-3-research-build/README.md)
+for a complete offline case with source records, alternatives, a four-stage
+plan, architecture review and a runnable checker.
+See [QUICKSTART.md](QUICKSTART.md) for personal setup and existing trial options.
 
-```bash
-python meta/scripts/verify_setup.py
+## What the roles contribute
+
+| Need | Roles |
+|---|---|
+| Coordinate or configure | Prime, Onboarder |
+| Find evidence and develop an argument | Scout, **Researcher**, Synthesizer |
+| Write and prepare distribution | Writer, Connector, Emissary |
+| Plan, build and test | Planner, Builder, Experimenter |
+| Analyze a domain | Industry Analyst, Investment Analyst |
+| Review decisions and commitments | Judge, Clerk, **Strategist** |
+| Improve system capability and structure | **Augmenter**, **Architect** |
+
+The four new roles preserve the useful public methods:
+Researcher investigates questions and build alternatives; Strategist reviews
+accepted commitments across explicit horizons; Augmenter diagnoses demonstrated
+capability gaps; Architect assesses structural proposals across six lenses.
+They require no private histories, personal feeds or background integrations.
+
+The count includes all prompt-backed roles. Earlier versions counted 13
+specialists and listed Onboarder separately, so the baseline was 14 roles.
+Use only the roles that help the task; a simple request can stay with Prime.
+See [AGENTS.md](AGENTS.md) for routing and
+[shared/capabilities.json](shared/capabilities.json) for machine discovery.
+
+## A complete first workflow
+
+```text
+Accepted question
+  -> Researcher: inspect supplied evidence and compare alternatives
+  -> Planner: requirements, research, architecture, critique and handoff
+  -> Architect: six-lens recommendation
+  -> User: approve an exact local build scope, or stop
+  -> Builder: implement and test
+  -> Prime: useful result and actual next step, or closed state
 ```
 
-See [QUICKSTART.md](QUICKSTART.md) for the detailed walkthrough.
+The [worked example](examples/research-to-build/request.md) uses explicitly
+fictional offline evidence. The included checker is real code; its commands
+and success/failure cases are reproducible. The role outputs are authored
+teaching examples, not a claim that independent agents executed the case.
+Publishing, scheduling and account access remain separate decisions.
 
----
+## How it works
 
-## Benchmarks
+| Component | Purpose |
+|---|---|
+| [Operating contract](shared/operating_contract.md) | Task scope, source limits, authority, quality and continuity |
+| `agents/*/prompt.md` | Sequential specialist methods and output expectations |
+| `shared/context.md`, `shared/learnings.md` | User-supplied context and confirmed guidance |
+| `shared/registry.json`, `prime/dispatch.md` | Accepted work and handoffs |
+| [Research index](shared/research/README.md) | Reuse saved summaries and source evidence |
+| [Skills index](shared/toolkits/skills/README.md) | PM/domain methods and applicability |
+| [Workflow index](shared/workflows/README.md) | Documentation of possible routes, not an execution engine |
 
-| Test | Score | What It Measures |
-|------|-------|------------------|
-| PM Skills (competitive analysis) | 93.3/105 (88.9%) | Output quality vs. skill-agnostic rubric |
-| Baseline (no system) | 47/105 (44.8%) | Same task, vanilla Claude |
-| Anthropic PM Skill | 81/105 (77.1%) | Same task, Anthropic's built-in PM skill |
+Read the selected prompt, operating contract and applicable context in your
+harness. Conventional entrypoints are `CLAUDE.md`, `GEMINI.md` and
+`.github/copilot-instructions.md`. Verify actual loading; a filename cannot
+guarantee instruction injection, enforcement or equal behavior across models.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for boundaries and extensions.
 
-Agent Prime's skill-powered output scores 2x baseline and 21% above Anthropic's own PM skill on the same structured rubric.
+## Validation and limits
 
-More benchmarks in development: session continuity, correction compounding, throughput multiplier, cross-LLM portability.
-
----
-
-## What's Inside
-
-```
-agent-prime/
-├── CLAUDE.md                          ← System instructions (auto-loaded by Claude Code)
-├── .github/copilot-instructions.md    ← Copilot instructions (auto-injected by VS Code)
-├── agents/                            ← 13 agent prompts (prime, scout, writer, planner, ...)
-├── shared/
-│   ├── context.md                     ← Your identity, goals, and voice rules
-│   ├── registry.json                  ← All work items (single source of truth)
-│   ├── learnings.md                   ← Accumulated corrections (append-only)
-│   ├── dependency_map.md              ← Change propagation registry
-│   └── toolkits/skills/              ← 12 PM methodologies (~1,200 lines each)
-├── prime/
-│   ├── dashboard.md                   ← Auto-generated status view
-│   ├── briefing.md                    ← Session-start priorities
-│   ├── dispatch.md                    ← Task queue with successor rules
-│   └── config.json                    ← Agent cadences and goal mappings
-├── examples/
-│   ├── ai-robotics-industry/          ← Pipeline: investment analysis (1,328 lines)
-│   ├── product-strategy-figma/        ← Pipeline: 6-skill product strategy (2,399 lines)
-│   └── pm-team-performance/           ← Pipeline: team transformation (1,342 lines)
-├── meta/scripts/                      ← Python automation (briefing, dashboard, integrity)
-└── getting-started/                   ← Guided projects (20-25 min each)
+```text
+python -m unittest discover -s tests -p test_public_package.py -v
+python meta/scripts/validate_public_package.py
+python meta/scripts/validate_research.py shared/research/index.json --index
 ```
 
----
+Package checks cover role wiring, typed examples, starter-state shape and local
+research records. The four new roles have task-specific input/output schemas;
+retained roles use common envelopes plus their specialist prompt methods.
+The bundled schema checker supports only the keywords used in these contracts.
 
-## Works With
+These checks do not prove source truth, prompt compliance, model quality or
+actual-use value. No external executor, credentials, paid API, scheduler or
+automatic permission promotion is installed. Emissary prepares reviewed action
+packets; external execution needs a separately configured executor and authority.
+[Agent Council](https://github.com/Avyayalaya/agent-council) is a separate
+quality-review project, not bundled runtime; installations can require its
+review before publishing. A quality verdict grants no action permission.
 
-Agent Prime is plain markdown. No vendor lock-in.
+## Other examples
 
-| Environment | How It Loads | Setup |
-|-------------|-------------|-------|
-| **Claude Code** | Auto-reads `CLAUDE.md` at session start | Clone and go |
-| **GitHub Copilot** | Auto-injects `.github/copilot-instructions.md` | Clone and go |
-| **Gemini CLI** | Load `CLAUDE.md` as system context | Manual load |
-| **Any LLM** | Feed `CLAUDE.md` + relevant agent prompts | Manual load |
+[AI robotics industry](examples/ai-robotics-industry/),
+[product strategy](examples/product-strategy-figma/) and
+[PM team performance](examples/pm-team-performance/) retain earlier pipeline
+artifacts. They illustrate methods and handoffs. Their length, framework counts
+and historical comparisons are not evidence of this release's effectiveness.
+No new comparative benchmark or user-benefit claim is made here.
 
-The system prompt file is the same regardless of model. Agents, skills, and memory are model-agnostic.
+## Quality Check
 
----
+The first-use path includes commands, complete inputs, handoffs and expected
+failures. Personal configuration, package validity, authored examples and
+observed usefulness are distinguished. Human judgment remains necessary for
+evidence, decisions and external publication.
 
-## Contributing
+## Contributing and license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). New skills, agent improvements, and documentation fixes welcome. Keep PRs focused.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Keep changes focused, preserve privacy
+and test actual behavior. MIT; see [LICENSE](LICENSE).

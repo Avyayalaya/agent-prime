@@ -1,0 +1,57 @@
+id: research-to-build
+name: Evidence-led local build
+description: A manual documentation workflow; no runner or authority is installed.
+trigger: An accepted question about a possible build.
+operating_contract: shared/operating_contract.md
+example: getting-started/project-3-research-build/README.md
+steps:
+  - id: investigate
+    agent: researcher
+    decision_type: review
+    input: Accepted question, source limits and existing research index.
+    output: Inspected evidence ledger, alternatives, conclusion and unknowns.
+    quality_gate: Claims trace to evidence; contrary facts and limits remain visible.
+    suspend_if: A required source or material decision is unavailable.
+    resume_with: Supplied evidence or an explicitly revised scope.
+    successor: plan
+  - id: plan
+    agent: planner
+    decision_type: review
+    input: Research conclusion and acceptance constraints.
+    output: Four-stage plan and Build Handoff Spec with tests and rollback.
+    quality_gate: Requirements are testable independently of the proposed solution.
+    successor: architecture
+  - id: architecture
+    agent: architect
+    decision_type: review
+    input: Actual plan, evidence, current architecture and dependencies.
+    output: Six-lens ADOPT, DEFER or REJECT recommendation.
+    quality_gate: Every lens has evidence and uncertainty; verdict grants no authority.
+    suspend_if: Verdict is DEFER or REJECT.
+    resume_with: Revised proposal or missing evidence; repeat affected review.
+    successor: authorize
+  - id: authorize
+    agent: prime
+    decision_type: approve
+    input: Plan, review, exact file scope and action boundary.
+    output: Recorded user approval, or a held/closed state.
+    suspend_if: No exact build authority.
+    resume_with: Explicit approval for the bounded local build.
+    successor: build
+  - id: build
+    agent: builder
+    decision_type: review
+    input: Approved handoff and source fixtures.
+    output: Local implementation, actual checks and unresolved limits.
+    quality_gate: Success and failure cases tested; no source-truth claim from structure.
+    suspend_if: Scope expands or required tests fail.
+    resume_with: Authorized scope clarification or repaired implementation.
+    successor: handoff
+  - id: handoff
+    agent: prime
+    decision_type: review
+    input: Actual diff, check results and review findings.
+    output: Usable local result and next authorized step or closed state.
+    quality_gate: Example, observed execution and actual-use value distinguished.
+    suspend_if: Publication is requested without its separate approval.
+    resume_with: Exact approved publication packet through Emissary.

@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "name": "Agent Prime",
+  "mode": "manual_on_demand",
+  "operating_contract": "shared/operating_contract.md",
+  "schema": "shared/schemas/capability_contract_v1.json",
+  "agents": [
+    {"id": "prime", "purpose": "Scope, route and directly complete accepted work.", "prompt": "agents/prime/prompt.md", "input_contract": "task_input", "output_contract": "task_output"},
+    {"id": "scout", "purpose": "Find source-backed signals for a known topic.", "prompt": "agents/scout/prompt.md", "input_contract": "task_input", "output_contract": "task_output"},
+    {"id": "synthesizer", "purpose": "Develop a thesis from inspected evidence.", "prompt": "agents/synthesizer/prompt.md", "input_contract": "task_input", "output_contract": "task_output"},
+    {"id": "writer", "purpose": "Turn a source argument into audience-specific writing.", "prompt": "agents/writer/prompt.md", "input_contract": "task_input", "output_contract": "task_output"},
+    {"id": "connector", "purpose": "Map relationships and prepare outreach.", "prompt": "agents/connector/prompt.md", "input_contract": "task_input", "output_contract": "task_output"},
+    {"id": "planner", "purpose": "Excavate, research, architect and critique a build plan.", "prompt": "agents/planner/prompt.md", "input_contract": "task_input", "output_contract": "task_output"},
+    {"id": "builder", "purpose": "Execute an approved handoff and verify the result.", "prompt": "agents/builder/prompt.md", "input_contract": "task_input", "output_contract": "task_output"},
+    {"id": "industry_analyst", "purpose": "Map industry structure and value capture.", "prompt": "agents/industry_analyst/prompt.md", "input_contract": "task_input", "output_contract": "task_output"},
+    {"id": "investment_analyst", "purpose": "Evaluate an investment with explicit assumptions and risk.", "prompt": "agents/investment_analyst/prompt.md", "input_contract": "task_input", "output_contract": "task_output"},
+    {"id": "experimenter", "purpose": "Test a stated claim against targeted failure cases.", "prompt": "agents/experimenter/prompt.md", "input_contract": "task_input", "output_contract": "task_output"},
+    {"id": "clerk", "purpose": "Surface recorded commitments and stale evidence.", "prompt": "agents/clerk/prompt.md", "input_contract": "task_input", "output_contract": "task_output"},
+    {"id": "judge", "purpose": "Compare options and verify authority before any transition.", "prompt": "agents/judge/prompt.md", "input_contract": "task_input", "output_contract": "task_output"},
+    {"id": "emissary", "purpose": "Prepare and review external-action packets; execution is not bundled.", "prompt": "agents/emissary/prompt.md", "input_contract": "task_input", "output_contract": "task_output"},
+    {"id": "onboarder", "purpose": "Help configure a user's own blank starter state.", "prompt": "agents/onboarder/prompt.md", "input_contract": "task_input", "output_contract": "task_output"},
+    {"id": "researcher", "purpose": "Investigate a question, prior art or bounded watch with reusable evidence.", "prompt": "agents/researcher/prompt.md", "input_contract": "researcher_input", "output_contract": "researcher_output"},
+    {"id": "strategist", "purpose": "Review accepted commitments across explicit horizons.", "prompt": "agents/strategist/prompt.md", "input_contract": "strategist_input", "output_contract": "strategist_output"},
+    {"id": "augmenter", "purpose": "Diagnose demonstrated capability gaps and propose bounded repairs.", "prompt": "agents/augmenter/prompt.md", "input_contract": "augmenter_input", "output_contract": "augmenter_output"},
+    {"id": "architect", "purpose": "Render a six-lens structural recommendation without execution authority.", "prompt": "agents/architect/prompt.md", "input_contract": "architect_input", "output_contract": "architect_output"}
+  ],
+  "examples": [
+    {
+      "agent": "researcher",
+      "input": {"question": "Should the offline ledger checker reuse or build?", "mode": "prior_art", "source_limits": ["Only examples/research-to-build/research.json; no network."]},
+      "output": {
+        "answer": "For this illustrative local task, build a small semantic checker using the existing stdlib.",
+        "findings": ["S1 requires checking source references and future dates.", "S2 permits standard-library Python only."],
+        "alternatives": ["Manual review: useful for truth, insufficient for repeatable record checks.", "Add a schema library: not permitted by this fixture's dependency constraint.", "Small stdlib checker: selected within the fixture's narrow requirements."],
+        "source_ids": ["S1", "S2"],
+        "uncertainties": ["No external tool landscape was researched; no general superiority claim."],
+        "next_step": "Prepare the plan for review; do not build without approval.",
+        "status": "complete"
+      }
+    },
+    {
+      "agent": "strategist",
+      "input": {"horizons": ["monthly", "weekly"], "commitments": ["Illustrative project paused until next month."], "evidence_refs": ["Supplied explicit pause instruction."]},
+      "output": {
+        "assessments": [{"commitment": "Illustrative project", "state": "intentional_quiet", "reason": "The supplied pause covers the weekly horizon."}],
+        "choices": [], "unknowns": ["No evidence about other commitments was supplied."],
+        "next_step": "No action; preserve the pause."
+      }
+    },
+    {
+      "agent": "augmenter",
+      "input": {"gap": "A supplied handoff omitted its approval boundary.", "evidence_refs": ["The supplied handoff text."], "constraints": ["Proposal only; no edits."]},
+      "output": {
+        "diagnosis": "The handoff lacks a named execution approval boundary; the underlying cause is unconfirmed.",
+        "options": ["Leave the method unchanged and clarify this handoff.", "Propose a required authority field if repeated failures support it."],
+        "proposal": "Clarify the supplied handoff before considering a general rule.",
+        "acceptance_checks": ["A reviewer can identify exactly which build action remains unapproved."],
+        "rollback": "Discard the proposed clarification; no file has changed.",
+        "approval_required": true
+      }
+    },
+    {
+      "agent": "architect",
+      "input": {"proposal": "examples/research-to-build/plan.md", "evidence_refs": ["examples/research-to-build/research.json"], "constraints": ["Design review only."]},
+      "output": {
+        "verdict": "ADOPT",
+        "lenses": {
+          "coherence": {"result": "pass", "reason": "The illustrative plan separates source records from conclusions."},
+          "overlap": {"result": "pass", "reason": "The existing setup check does not validate ledger references."},
+          "portability": {"result": "pass", "reason": "Stdlib Python is within S2; host execution remains to be tested."},
+          "dependency_safety": {"result": "pass", "reason": "Read-only local files; rollback removes the proposed checker integration."},
+          "goal_fit": {"result": "pass", "reason": "S1 asks for repeatable record checks."},
+          "prior_art": {"result": "pass", "reason": "Manual and schema-library alternatives were compared within the explicitly offline scope."}
+        },
+        "risks": ["Passing structural checks cannot prove source truth."],
+        "next_step": "Seek the separate build approval; ADOPT grants none."
+      }
+    }
+  ]
+}

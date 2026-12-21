@@ -84,11 +84,11 @@
         </div>
         <div class="file-card">
           <div class="file-card__name">dispatch.md</div>
-          <div class="file-card__desc">Active queue with decision types: auto, approve, review, input. Blocking relationships. Successor rules &mdash; when one task finishes, the next one queues automatically.</div>
+          <div class="file-card__desc">Accepted handoffs with decision types: auto, approve, review, input. Each transition needs current authority; completion can record a next step, hold or closed state.</div>
         </div>
         <div class="file-card">
           <div class="file-card__name">dashboard.md</div>
-          <div class="file-card__desc">Auto-generated pipeline tracker. Today&rsquo;s priorities, staleness flags, what needs your input. Regenerated from registry every session so it&rsquo;s always current.</div>
+          <div class="file-card__desc">Generated pipeline tracker from the registry. Check its source date and regenerate explicitly when needed; file presence does not establish freshness.</div>
         </div>
         <div class="file-card">
           <div class="file-card__name">briefing.md</div>
@@ -108,7 +108,7 @@
         </div>
         <div class="file-card">
           <div class="file-card__name">Morning Briefing</div>
-          <div class="file-card__desc">Daily at 7 AM (automated). Data Scout + Signal Monitor + Intel run in parallel, then Synthesizer assembles. Duration: ~5 minutes.</div>
+          <div class="file-card__desc">Reference pattern for a requested briefing. A live daily run would need separately approved sources, roles, scheduler and missed-run handling; none is installed here.</div>
         </div>
         <div class="file-card">
           <div class="file-card__name">Artifact Production</div>
@@ -145,7 +145,7 @@
 
     <section class="layer-section">
       <h2 class="layer-section__title">How to set it up</h2>
-      <p>Start with <code>registry.json</code> &mdash; a JSON array of work items. Each item gets an ID, status, and goal. Add <code>dispatch.md</code> when you have enough items to need sequencing. The dashboard and briefing scripts are optional but powerful &mdash; they turn raw state into actionable summaries.</p>
+      <p>Start with the <code>items</code> array in <code>shared/registry.json</code>. Record accepted work with an ID, status and next action. Use <code>dispatch.md</code> for actual handoffs. The dashboard and briefing scripts are explicit local operations. Try <code>python meta/scripts/verify_setup.py --package-only</code> before configuring personal state.</p>
       <div class="layer-code">
 <pre>// registry.json — minimum viable item
 {
