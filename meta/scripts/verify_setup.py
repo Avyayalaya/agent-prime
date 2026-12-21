@@ -5,9 +5,13 @@ Checks that the system is configured and ready to use.
 Run after onboarding or manual setup to verify everything is in place.
 """
 
+import argparse
 import json
 import os
+from pathlib import Path
 import sys
+
+from validate_public_package import validate_package
 
 
 def looks_like_blank_context(content):
@@ -23,17 +27,30 @@ def check(label, passed, detail=""):
     icon = "PASS" if passed else "FAIL"
     msg = f"  [{icon}] {label}"
     if detail:
-        msg += f" — {detail}"
+        msg += f" - {detail}"
     print(msg)
     return passed
 
-def main():
-    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--package-only", action="store_true", help="Check package structure without requiring personal configuration.")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    args = parser.parse_args(argv)
+    root = args.root
+    package_errors = validate_package(root)
+    for error in package_errors:
+        check("Package structure", False, error)
+    if package_errors:
+        return 1
+    check("Package structure", True, "18 prompt-backed roles; contracts and offline example")
+    if args.package_only:
+        print("  Package valid. Personal configuration and model behavior are not assessed.")
+        return 0
     passed = 0
     failed = 0
     total = 0
 
-    print("\n  Agent Prime — Setup Verification")
+    print("\n  Agent Prime - Personal Setup Verification")
     print("  " + "=" * 40)
     print()
 
@@ -60,14 +77,18 @@ def main():
         with open(registry_path, "r", encoding="utf-8") as f:
             try:
                 data = json.load(f)
+                if not isinstance(data, (dict, list)):
+                    raise ValueError("registry must be an object or array")
                 items = data if isinstance(data, list) else data.get("items", [])
+                if not isinstance(items, list):
+                    raise ValueError("items must be an array")
                 if len(items) > 0:
                     passed += 1
                     check("Registry has work items", True, f"{len(items)} item(s) in shared/registry.json")
                 else:
                     failed += 1
                     check("Registry has work items", False, "shared/registry.json is still empty. This is normal on a fresh install; run @onboarder or add your first work item manually.")
-            except json.JSONDecodeError:
+            except ValueError:
                 failed += 1
                 check("Registry has work items", False, "shared/registry.json has invalid JSON")
     else:
@@ -81,6 +102,8 @@ def main():
         with open(config_path, "r", encoding="utf-8") as f:
             try:
                 config = json.load(f)
+                if not isinstance(config, dict) or not isinstance(config.get("goals"), dict):
+                    raise ValueError("goals must be an object")
                 goals = config.get("goals", {})
                 if len(goals) > 0:
                     passed += 1
@@ -88,7 +111,7 @@ def main():
                 else:
                     failed += 1
                     check("Goals configured", False, "prime/config.json still has no user goals. Run @onboarder or add your goal mappings manually.")
-            except json.JSONDecodeError:
+            except ValueError:
                 failed += 1
                 check("Goals configured", False, "prime/config.json has invalid JSON")
     else:
@@ -108,7 +131,11 @@ def main():
     # 5. Check agent prompts exist
     total += 1
     agents_dir = os.path.join(root, "agents")
-    expected_agents = ["prime", "scout", "synthesizer", "writer", "planner", "builder"]
+    expected_agents = sorted(
+        agent["id"] for agent in json.loads(
+            (root / "shared" / "capabilities.json").read_text(encoding="utf-8-sig")
+        )["agents"]
+    )
     found = [a for a in expected_agents if os.path.exists(os.path.join(agents_dir, a, "prompt.md"))]
     if len(found) == len(expected_agents):
         passed += 1
@@ -145,7 +172,7 @@ def main():
     print()
     print("  " + "-" * 40)
     if failed == 0:
-        print(f"  System ready! {passed}/{total} checks passed.")
+        print(f"  Personal setup checks passed: {passed}/{total}. Model behavior remains untested.")
         print()
         print("  Next steps:")
         print("    1. Run: python meta/scripts/generate_dashboard.py")

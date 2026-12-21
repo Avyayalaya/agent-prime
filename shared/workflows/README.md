@@ -29,7 +29,7 @@ Each **step** has:
 |-------|---------|
 | `id` | Step identifier (unique within workflow) |
 | `agent` | Which Agent Prime agent executes this step |
-| `decision_type` | `auto` (no approval), `review` (operator reviews), `approve` (operator must approve), `input` (operator provides) |
+| `decision_type` | `auto` (only within verified existing authority), `review` (operator reviews), `approve` (operator must approve), `input` (operator provides) |
 | `description` | What happens in this step |
 | `input` | What this step consumes |
 | `output` | What this step produces |
@@ -46,6 +46,12 @@ Each **step** has:
 | `idea-to-build.yaml` | Idea to Plan to Build to Ship | 9 steps: register > plan (4 stages) > capability_map > preflight > build > review |
 | `signal-to-action.yaml` | Sense to Process to Permission to Execute | 4 steps: sense > process > permission > execute |
 | `inbound-to-response.yaml` | Log to Assess to Draft to Send | 4 steps: log > assess > draft_response > send |
+| `research-to-build.yaml` | Evidence to Reviewed Local Build | 6 steps: investigate > plan > architecture > authorize > build > handoff |
+
+Read `shared/operating_contract.md` with every workflow. Triggers and successor
+labels describe a possible route; they grant no permission or scheduling.
+Older execution surfaces in the reference workflows require separately
+configured integrations. Missing executors mean prepare and hold.
 
 ## Design Notes
 

@@ -1,277 +1,121 @@
-# Quickstart Guide
+# Agent Prime quickstart
 
-> Four ways to get started. The easiest path is now one guided first-run command.
+**Try a complete offline workflow first; configure personal context when
+you want to use the methods for your own work.**
 
-| Path | Time | Best for |
-|------|------|----------|
-| **0: Product shell** | 5 min | People who want to see the app-shaped direction first |
-| **A: Automated** | 15 min | First-time users who want a guided setup |
-| **B: Manual** | 30 min | Users who want full control over configuration |
-| **C: Quick trial** | 5 min | Skeptics who want to see it work before investing time |
+## 1. Clone and check the package
 
----
-
-## Start Here First
-
-Clone the repo and run the first-run guide:
-
-```bash
+```text
 git clone https://github.com/avyayalaya/agent-prime.git
 cd agent-prime
-python meta/scripts/first_run.py
+python meta/scripts/verify_setup.py --package-only
 ```
 
-Platform wrappers:
-- macOS/Linux: `./install.sh`
-- PowerShell: `.\install.ps1`
+Requires Python 3.10+. Expected: exit 0 and a package PASS.
+No dependency install, model account, credentials or background job is needed.
+This confirms wiring and example structure, not model behavior.
 
-The guide offers three modes:
-- `preview` — opens the workspace MVP and points you to the hosted preview
-- `quick-trial` — loads the startup-founder example, generates the dashboard, and verifies the repo
-- `onboard` — tells you when to run `@onboarder`, then finishes generation + verification
+## 2. Run the research-to-build example
 
-If you already know the path you want, use the direct options below.
-
----
-
-## Path 0: Product-Shell Preview (5 minutes)
-
-Want to see the app-shaped version of Agent Prime before you work directly with prompts and files?
-
-Open the hosted preview in your browser:
-
-`https://avyayalaya.github.io/agent-prime/workspace-mvp/`
-
-If you're working from a local clone, `workspace-mvp/index.html` is the same experience offline.
-
-What this preview includes:
-- guided onboarding instead of editing `shared/context.md`
-- 3 starter workflows instead of raw agent syntax
-- a run studio with visible step states
-- artifact review with `Approve`, `Request Revision`, and `Save as Rule`
-- browser-local persistence plus export/reset
-
-Important: this is a static prototype that demonstrates the plug-and-play product direction. It does **not** replace the main markdown-based system documented below.
-
----
-
-## Path C: Quick Trial (5 minutes)
-
-Want to see Agent Prime work before configuring it for yourself? Use the pre-built startup-founder example.
-
-### Step 1: Clone the repo
-
-```bash
-git clone https://github.com/avyayalaya/agent-prime.git
-cd agent-prime
+```text
+python meta/scripts/validate_research.py examples/research-to-build/research.json
+python meta/scripts/validate_research.py shared/research/index.json --index
+python -m unittest discover -s tests -p test_public_package.py -v
 ```
 
-### Step 2: Load the example
+Follow [Guided Project 3](getting-started/project-3-research-build/README.md)
+for the request, supplied evidence, alternatives, four-stage plan,
+six-lens review and working checker. All case evidence is fictional.
+The code tests are real; passing them does not fact-check research.
 
-```bash
-python meta/scripts/first_run.py --mode quick-trial --yes
+Earlier guides remain available:
+[Research & Publish](getting-started/project-1-research-publish/) and
+[Plan & Build](getting-started/project-2-plan-build/).
+
+## 3. Load the method in your harness
+
+Conventional entrypoints:
+
+| Host | Entrypoint |
+|---|---|
+| GitHub Copilot | `.github/copilot-instructions.md` |
+| Claude Code | `CLAUDE.md` |
+| Gemini | `GEMINI.md` |
+| Another reasoning harness | Explicitly supply the operating contract and selected role |
+
+Discovery depends on your host's settings/version/policy. Verify the shared
+contract, selected prompt and required evidence were actually read.
+`@researcher` is a conversational role shorthand, not a bundled CLI command.
+An explicit invocation works without assuming automatic role discovery:
+
+```text
+Read shared/operating_contract.md, shared/learnings.md and
+agents/researcher/prompt.md. Investigate [question] using only
+[permitted sources]. Compare approaches and state uncertainty.
+Prepare the recommendation; stop before building or publishing.
 ```
 
-### Step 3: Run the system
+See [AGENTS.md](AGENTS.md) for all 18 prompt-backed roles including Onboarder.
+Typed new-role input/output examples are in
+[shared/capabilities.json](shared/capabilities.json).
 
-Open your AI coding environment (Claude Code or VS Code Copilot Chat) and try:
+## 4. Configure your own context when ready
 
-```
-Show me the system pulse from prime/dashboard.md
-```
+Ask your harness to read the Onboarder prompt and preview which files setup
+would change before you approve writing personal information.
+Choose a private location for personal state.
+The blank templates are intentionally neutral.
 
-You now have a working system with 6 real work items, 4 queued tasks, and 3 goals. Poke around. Run `@scout` on a topic. When you're ready to configure it for yourself, switch to Path A or B.
+If configuring manually:
+- Fill relevant identity, goals, voice and constraints in `shared/context.md`.
+- Add only accepted work to `shared/registry.json` under `items`.
+- Map your own goals in `prime/config.json` under `goals`.
+- Add actual authorized handoffs to `prime/dispatch.md`; a closed state is valid.
 
-### Step 4: Verify setup (optional)
+Then run:
 
-```bash
+```text
 python meta/scripts/verify_setup.py
 ```
 
----
+Default mode separately checks personal configuration. On an untouched clone,
+the neutral context, empty registry and unset goals correctly fail these
+personal checks even though `--package-only` passes.
+Configuration checks are heuristics, not proof that the personal model is right.
 
-## Path A: Automated Setup (Recommended)
+Existing first-run options are available with:
 
-### Step 1: Clone and Open (2 min)
-
-```bash
-git clone https://github.com/avyayalaya/agent-prime.git
-cd agent-prime
-python meta/scripts/first_run.py --mode onboard
+```text
+python meta/scripts/first_run.py
 ```
 
-### Step 2: Open the repo in your AI coding environment (10 min)
+Preview is a static product-shell demonstration. Quick trial copies a
+fictional startup-founder configuration; it is not your personal context.
+Use a disposable/private copy for trials and inspect changes before keeping
+or publishing them. Onboard mode guides setup through your own AI harness.
 
-```bash
-code .
-```
+## 5. Work within the accepted scope
 
-Then run the Onboarding Agent:
+Use the current request, relevant confirmed guidance and required evidence.
+Record real work state and regenerate views only when appropriate:
 
-`@onboarder`
-
-The agent will:
-1. Ask you 10-12 questions about your identity, goals, and working style
-2. Generate your personalized `shared/context.md`
-3. Seed `shared/registry.json` with 3-5 starter work items
-4. Set up your dispatch queue in `prime/dispatch.md`
-5. Map your goals to agents in `prime/config.json`
-
-### Step 3: Return to the first-run flow and finish verification (2 min)
-
-After onboarding finishes, go back to the terminal where `first_run.py` is running and press Enter. It will generate the dashboard and run verification for you.
-
-Open `prime/dashboard.md` — you should see your work items and a system pulse.
-
-### Step 4: Run a Guided Project (20 min)
-
-Pick one:
-- **Research & Publish** (`getting-started/project-1-research-publish/`): Walk through Scout → Synthesizer → Writer on a topic you care about. Output: a real draft article.
-- **Plan & Build** (`getting-started/project-2-plan-build/`): Walk through the 4-stage Planner methodology on a project you want to execute. Output: a real plan.
-
----
-
-## Path B: Manual Setup
-
-### Step 1: Configure Your Identity
-
-Open `shared/context.md` and fill in each section. The file now explains what gets built on first run and what you should add manually if you skip onboarding. See `examples/startup-founder/context.md` for a fully worked example.
-
-**Required sections:**
-- Identity (name, role, organization)
-- Goals (2-3 strategic goals with success metrics)
-- Voice & Style (how you write, hard rules)
-- NDA Constraints (what's off-limits)
-- Unique Lens / Fields You Draw From
-- Decision Patterns or Guardrails if they matter for your work
-
-### Step 2: Set Your Goals
-
-Edit `prime/config.json`:
-
-```json
-{
-  "goals": {
-    "your_goal_1": {
-      "name": "Goal Name",
-      "agents": ["scout", "synthesizer", "writer"],
-      "description": "What success looks like"
-    }
-  }
-}
-```
-
-Map each goal to the agents that serve it:
-
-| Goal type | Agents to assign |
-|-----------|-----------------|
-| Career/positioning | scout, synthesizer, writer, connector |
-| Investment/wealth | scout, industry_analyst, investment_analyst |
-| Thought leadership | writer, connector, planner, builder |
-| Product building | planner, builder, experimenter |
-
-### Step 3: Add Your First Work Item
-
-Edit `shared/registry.json`:
-
-```json
-{
-  "items": [
-    {
-      "id": "THS-001",
-      "type": "THS",
-      "title": "Your first thesis or project",
-      "status": "backlog",
-      "priority": "P0",
-      "owner": "user",
-      "created": "2026-03-01",
-      "updated": "2026-03-01",
-      "next_action": "Scout: scan for signals on [your topic]"
-    }
-  ]
-}
-```
-
-Work item types: `THS` (thesis), `BLD` (build), `STR` (strategy), `EVT` (event), `TSK` (task), `TLK` (toolkit), `EXP` (experiment), `PRG` (program), `SYS` (system).
-
-### Step 4: Queue Your First Task
-
-Edit `prime/dispatch.md`:
-
-```markdown
-## Q-001: [Your first task]
-- **Agent:** scout
-- **Priority:** P0
-- **Status:** queued
-- **Input:** [What the agent needs to know]
-- **Output:** [What you expect back]
-```
-
-### Step 5: Generate Dashboard
-
-```bash
+```text
 python meta/scripts/generate_dashboard.py
+python meta/scripts/integrity_check.py
 ```
 
-### Step 6: Start Working
+These are explicit local operations, not a required ritual for every question.
+Researcher checks saved research before repeating it and records inspected
+sources incrementally. Strategist can preserve intentional quiet; Augmenter
+proposes repairs to demonstrated gaps; Architect reviews structural choices.
+No role must be invoked solely to keep it busy.
 
-In VS Code Copilot Chat:
+No external executor, account integration or recurrence is installed.
+Publication and other external writes require their own exact approval and
+available integration, or a manual handoff to the user.
 
-```
-@prime Show me the system pulse. What should I work on?
-```
+## Quality Check
 
----
-
-## Daily Usage Pattern
-
-```
-Morning:
-  1. python meta/scripts/generate_briefing.py    # What's on your plate
-  2. Read prime/briefing.md                       # Priorities + dispatch queue
-  3. Invoke the agent you need                    # @writer, @scout, @planner, etc.
-
-Working:
-  4. Agent reads context + learnings automatically
-  5. Agent produces output
-  6. You review, correct, approve
-  7. Corrections captured in shared/learnings.md   # System gets smarter
-
-End of session:
-  8. python meta/scripts/generate_dashboard.py    # Update views
-  9. python meta/scripts/integrity_check.py       # Health check
-```
-
----
-
-## Agent Invocations
-
-Quick reference for invoking each agent:
-
-| Agent | Invocation | Example |
-|-------|-----------|---------|
-| Prime | `@prime` | "Show me the system pulse." |
-| Scout | `@scout` | "Scan for signals on AI code review tools." |
-| Synthesizer | `@synthesizer` | "Build a thesis from these signals." |
-| Writer | `@writer` | "Convert THS-001 into a Substack article." |
-| Planner | `@planner` | "Plan my Series B narrative." |
-| Builder | `@builder` | "Execute PLN-001." |
-| Connector | `@connector` | "Build outreach to [person]." |
-
-See `prime/invocations.md` for full invocation templates.
-
----
-
-## Troubleshooting
-
-**"The agent doesn't know who I am."**
-→ `shared/context.md` is empty or not filled in. Run `@onboarder` or fill it manually.
-
-**"Dashboard shows no items."**
-→ `shared/registry.json` has no items. Add work items or run `@onboarder`.
-
-**"Scripts fail with import errors."**
-→ Ensure Python 3.10+ is installed and in your PATH.
-
-**"Agent output is generic / doesn't match my voice."**
-→ Check `shared/context.md` Voice section. Add specific hard rules. Over time, corrections in `shared/learnings.md` will tune the output.
+First-use checks need no personal setup. Commands, expected states, loading
+requirements and failure boundaries are explicit. The offline example,
+personal configuration and actual-use benefit are distinct.

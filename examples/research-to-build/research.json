@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "topic": "Illustrative offline choice of a research-record checker",
+  "fixture": true,
+  "sources": [
+    {
+      "id": "S1",
+      "url": "fixture://requirements/record-checks",
+      "source_type": "synthetic",
+      "key_details": "The fictional team needs repeatable reference, duplicate and date checks before human claim review.",
+      "quoted_evidence": "Reject missing source references, duplicate source records and future checked dates. A human still reviews whether each claim follows.",
+      "checked_on": "2026-12-18"
+    },
+    {
+      "id": "S2",
+      "url": "fixture://requirements/runtime",
+      "source_type": "synthetic",
+      "key_details": "Only local standard-library Python is permitted in this illustrative task.",
+      "quoted_evidence": "Use Python's standard library. Read local files only. Do not fetch URLs or add an account, service or background job.",
+      "checked_on": "2026-12-18"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "In this fictional task, record checks must catch reference, duplicate and future-date errors while leaving truth review to a human.",
+      "source_ids": ["S1"],
+      "certainty": "illustrative"
+    },
+    {
+      "id": "C2",
+      "text": "In this fictional task, a standard-library checker fits the supplied runtime constraint; an added third-party package does not.",
+      "source_ids": ["S2"],
+      "certainty": "illustrative"
+    }
+  ]
+}

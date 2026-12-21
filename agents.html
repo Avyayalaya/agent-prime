@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agents &mdash; Layer 03 &mdash; Agent Prime</title>
-  <meta name="description" content="13 specialized agents that each carry encoded expertise. Split your work across Scout, Synthesizer, Writer, Analyst, Planner, Builder, Judge, Emissary, and more — each running with full context.">
+  <meta name="description" content="18 prompt-backed roles including Onboarder, Researcher, Strategist, Augmenter and Architect. Choose the method your task needs and verify context loading.">
 
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -63,24 +63,24 @@
       </div>
       <div class="layer-hero__number">Layer 03</div>
       <h1 class="layer-hero__title">Agents</h1>
-      <p class="layer-hero__subtitle">13 specialized agents that each carry encoded expertise &mdash; Scout, Synthesizer, Writer, Analyst, Planner, Builder, Judge, Emissary, and more. Split the work. Run it in parallel. Each agent knows exactly what to do.</p>
-      <div class="layer-hero__meta">13 agents &middot; pick one to start &middot; agents/ directory</div>
+      <p class="layer-hero__subtitle">18 prompt-backed roles including Onboarder. Researcher, Strategist, Augmenter and Architect add evidence-led investigation and system stewardship. Choose the method your task needs; verify its context was loaded.</p>
+      <div class="layer-hero__meta">18 roles &middot; manual and on-demand &middot; agents/ directory</div>
     </div>
 
     <section class="layer-section">
       <h2 class="layer-section__title">The problem</h2>
       <p>One conversation, one task, one thread. You can&rsquo;t run research while writing while analyzing. Every task gets your full attention or none of it.</p>
-      <p>Agent Prime splits the work across specialized agents that each carry encoded expertise. Scout doesn&rsquo;t write. Writer doesn&rsquo;t analyze markets. Prime doesn&rsquo;t do the work &mdash; it routes it. Specialization is how you scale output without scaling effort.</p>
+      <p>Agent Prime supplies specialist methods for distinct tasks. Prime can answer simple requests directly and route work when another method adds value. These prompts require your reasoning harness and permitted tools; they are not running services.</p>
     </section>
 
     <section class="layer-section">
-      <h2 class="layer-section__title">The 13 agents</h2>
-      <p>Each agent carries structured identity metadata &mdash; an emoji, a color, and a &ldquo;vibe&rdquo; that captures how it thinks and talks. These aren&rsquo;t decorative. Each agent&rsquo;s prompt includes 5 example phrases that shape its editorial judgment through implicit few-shot learning.</p>
+      <h2 class="layer-section__title">The 18 roles</h2>
+      <p>Each role declares a purpose and method. The <a href="https://github.com/avyayalaya/agent-prime/blob/main/shared/capabilities.json">machine manifest</a> provides paths and contracts; the four new roles include typed input/output examples. All roles use one shared operating contract.</p>
 
       <div class="file-grid">
         <div class="file-card">
           <div class="file-card__name">&#9889; Prime</div>
-          <div class="file-card__desc">The room where excuses go to die &mdash; routes work, kills drift, demands proof. The default agent when no specific capability is invoked.</div>
+          <div class="file-card__desc">Coordinates accepted work, handles small requests directly and preserves decision boundaries. The default role when no specialist is named.</div>
         </div>
         <div class="file-card">
           <div class="file-card__name">&#128269; Scout</div>
@@ -108,7 +108,7 @@
         </div>
         <div class="file-card">
           <div class="file-card__name">&#127959;&#65039; Industry Analyst</div>
-          <div class="file-card__desc">Digs until bedrock &mdash; maps the hidden architecture of industries that most analysts skim past. Nine-step methodology, 80&ndash;90KB per run.</div>
+          <div class="file-card__desc">Maps industry structure, dependencies and value capture through a sequential method. Completeness depends on evidence and reasoning, not output size.</div>
         </div>
         <div class="file-card">
           <div class="file-card__name">&#128202; Investment Analyst</div>
@@ -124,18 +124,38 @@
         </div>
         <div class="file-card">
           <div class="file-card__name">&#9878;&#65039; Judge</div>
-          <div class="file-card__desc">Auto-acts when the call is low-risk and reversible &mdash; holds the high-stakes ones with reasoning attached. The decision proxy that keeps the loop moving without burning your judgment on every routing question.</div>
+          <div class="file-card__desc">Compares options, explains tradeoffs and verifies exact authority before a transition. Confidence and reversibility grant no permission.</div>
         </div>
         <div class="file-card">
           <div class="file-card__name">&#128225; Emissary</div>
-          <div class="file-card__desc">The boundary between this system and the world &mdash; every external action passes through, every reaction comes back. Three-tier permission model: auto, batch-approve, human-only.</div>
+          <div class="file-card__desc">Prepares reviewed external-action packets. Approval and a configured executor are separate requirements; no executor or standing grant is bundled.</div>
+        </div>
+        <div class="file-card">
+          <div class="file-card__name">Onboarder</div>
+          <div class="file-card__desc">Helps configure your own context, goals and accepted work after reviewing the setup scope. Included in the 18-role count.</div>
+        </div>
+        <div class="file-card">
+          <div class="file-card__name">Researcher</div>
+          <div class="file-card__desc">Investigates a question or build alternative, reuses saved research and records inspected evidence with its limits.</div>
+        </div>
+        <div class="file-card">
+          <div class="file-card__name">Strategist</div>
+          <div class="file-card__desc">Reviews accepted commitments across explicit horizons. Distinguishes meaningful movement, intentional quiet, waits and unknowns.</div>
+        </div>
+        <div class="file-card">
+          <div class="file-card__name">Augmenter</div>
+          <div class="file-card__desc">Diagnoses demonstrated capability gaps and proposes a bounded repair with acceptance checks and rollback.</div>
+        </div>
+        <div class="file-card">
+          <div class="file-card__name">Architect</div>
+          <div class="file-card__desc">Reviews coherence, overlap, portability, dependencies, goal fit and prior art. A verdict recommends; the user authorizes action.</div>
         </div>
       </div>
     </section>
 
     <section class="layer-section">
       <h2 class="layer-section__title">Agent anatomy</h2>
-      <p>Every agent is a markdown file with a five-layer sandwich structure. LLMs weight early and late content more heavily &mdash; hard rules at both ends means compliance is structurally enforced.</p>
+      <p>A role prompt states its purpose, required inputs, method and review expectations. Older prompts use several formats. Their placement and structure guide the model; they do not enforce compliance.</p>
       <div class="layer-code">
 <pre>&#9484;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9488;
 &#9474; IDENTITY FRONTMATTER (YAML)          &#9474;  name, color, emoji, vibe
@@ -175,8 +195,8 @@
     </section>
 
     <section class="layer-section">
-      <h2 class="layer-section__title">Real example</h2>
-      <p>Every agent prompt starts with YAML frontmatter that encodes its identity, followed by a Context Verification Gate. Here&rsquo;s how Scout&rsquo;s prompt opens:</p>
+      <h2 class="layer-section__title">Context-loading pattern</h2>
+      <p>Some prompts include identity frontmatter. The sketch below illustrates a context gate; read the actual prompt and shared contract for task applicability.</p>
 
       <div class="layer-code">
         <div class="layer-code__label">agents/scout/prompt.md &mdash; Identity + Gate</div>
@@ -197,7 +217,7 @@ Before producing ANY output, verify access to:
 
 If ANY file is missing, STOP and ask.</pre>
       </div>
-      <p>The gate is non-negotiable. A 200-word output requires the same gate as a 4,000-word analysis. The identity frontmatter makes agents instantly recognizable in logs and multi-agent pipelines.</p>
+      <p>Missing task-required evidence blocks dependent work regardless of output length. Unrelated personal diagnostics need not block an independent question. Verify loading in the actual harness.</p>
     </section>
 
     <section class="layer-section">
@@ -230,8 +250,8 @@ vibe: "One sentence that captures how it thinks"
       <div class="file-grid">
         <div class="file-card">
           <div class="file-card__name">agents/</div>
-          <div class="file-card__desc">13 agent directories, each with a standalone prompt file that encodes role, methodology, and quality gates.</div>
-          <div class="file-card__meta">13 agents &middot; ~1,500 lines each &middot; each a standalone prompt</div>
+          <div class="file-card__desc">18 role directories, each with a prompt that declares its purpose and method. Start with the complete <a href="https://github.com/avyayalaya/agent-prime/blob/main/getting-started/project-3-research-build/README.md">research-to-build guide</a>.</div>
+          <div class="file-card__meta">18 roles &middot; Onboarder included &middot; no background service</div>
         </div>
       </div>
     </section>
